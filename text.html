@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Travel Planner</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      line-height: 1.6;
+      background-color: #f9f9f9;
+      color: #333;
+    }
+
+    /* Navbar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0066cc;
+      padding: 15px 40px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+
+    nav ul li {
+      margin-left: 20px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #ffcc00;
+    }
+
+    .btn {
+      padding: 8px 16px;
+      background: #ffcc00;
+      border-radius: 20px;
+      color: #333;
+      font-weight: bold;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 90vh;
+      background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e') no-repeat center center/cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      padding: 20px;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+    }
+
+    .search-box {
+      display: flex;
+      background: rgba(255,255,255,0.9);
+      border-radius: 30px;
+      overflow: hidden;
+      max-width: 600px;
+      width: 100%;
+    }
+
+    .search-box input, .search-box select {
+      padding: 15px;
+      border: none;
+      outline: none;
+      flex: 1;
+      font-size: 1rem;
+    }
+
+    .search-box button {
+      background: #ffcc00;
+      border: none;
+      padding: 15px 25px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* Features */
+    .features {
+      padding: 50px 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      text-align: center;
+      background: #fff;
+    }
+
+    .feature-card {
+      padding: 20px;
+      background: #f1f1f1;
+      border-radius: 12px;
+      transition: transform 0.3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+    }
+
+    /* Destinations */
+    /* Destinations */
+.destinations {
+  padding: 50px 20px;
+}
+
+.destinations h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.dest-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.dest-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  height: 280px; /* fixed height for uniformity */
+}
+
+.dest-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* crops the photo to fit nicely */
+  transition: transform 0.3s;
+}
+
+.dest-card:hover img {
+  transform: scale(1.1);
+}
+
+.dest-card .info {
+  position: absolute;
+  bottom: 0;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  width: 100%;
+  padding: 10px;
+  text-align: center;
+  font-weight: bold;
+}
+
+
+    /* Footer */
+    footer {
+      background: #0066cc;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    footer a {
+      color: #ffcc00;
+      margin: 0 10px;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">🌍 <B>Travel Tuner</B></div>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Plan Trip</a></li>
+      <li><a href="#">Destinations</a></li>
+      <li><a href="#">Packages</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+      <li><a href="#" class="btn">Login/Signup</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Plan Smarter. Travel Better.</h1>
+    <p>Your personal AI travel planner for stress-free trips.</p>
+    <div class="search-box">
+      <input type="text" placeholder="Where do you want to go?">
+      <select>
+        <option>Select Date</option>
+        <option>September 2025</option>
+        <option>October 2025</option>
+        <option>November 2025</option>
+      </select>
+      <button>Start Planning</button>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features">
+    <div class="feature-card">🗺️ <h3>AI Trip Planning</h3><p>Personalized itineraries in seconds.</p></div>
+    <div class="feature-card">💸 <h3>Budget Optimizer</h3><p>Best travel options for your wallet.</p></div>
+    <div class="feature-card">🚍 <h3>Transport & Hotels</h3><p>Compare, book, and save easily.</p></div>
+    <div class="feature-card">📍 <h3>Smart Suggestions</h3><p>Hidden gems near your route.</p></div>
+  </section>
+
+    <!-- Destinations -->
+    <!-- Destinations -->
+  <section class="destinations">
+    <h2>🕉️ Char Dham Yatra</h2>
+    <div class="dest-grid">
+      <div class="dest-card">
+        <img src="puri1.jpg" alt="Puri">
+        <div class="info">Puri (Jagannath Temple)</div>
+      </div>
+      <div class="dest-card">
+        <img src="badrinath-HD.jpg" alt="badrinath">
+        <div class="info">Badrinath</div>
+      </div>
+      <div class="dest-card">
+        <img src="rameswaram-temple-1656167616_a4da110c8034bf869a90.webp" alt="Rameswaram">
+        <div class="info">Rameswaram</div>
+      </div>
+      <div class="dest-card">
+        <img src="dwarka-dwarkadeesh-temple-148826502858-orijgp.jpg" alt="Dwarka">
+        <div class="info">Dwarka</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Most Popular Tour -->
+  <section class="destinations">
+    <h2>✨ Most Popular Tour</h2>
+    <div class="dest-grid">
+      <div class="dest-card">
+        <img src="darjeeling.jpeg" alt="Darjeeling">
+        <div class="info">Darjeeeling</div>
+      </div>
+      <div class="dest-card">
+        <img src="kerala.webp" alt="Kerala">
+        <div class="info">Kerala</div>
+      </div>
+      <div class="dest-card">
+        <img src="jaipur.webp" alt="Bali">
+        <div class="info">Jaipur</div>
+      </div>
+      <div class="dest-card">
+        <img src="OIP.webp" alt="Goa">
+        <div class="info">Goa</div>
+      </div>
+      <div class="dest-card">
+        <img src="jammu-and-kashmir-trip.jpg" alt="Jammu & Kashmir">
+        <div class="info">J & K</div>
+      </div>
+      <div class="dest-card">
+        <img src="oooty.jpg" alt="ooty">
+        <div class="info">ooty</div>
+      </div>
+      <div class="dest-card">
+        <img src="Sikkim.webp" alt="Sikiim">
+        <div class="info">Sikkim</div>
+      </div>
+      <div class="dest-card">
+        <img src="Lucknow.jpg" alt="Lucknow">
+        <div class="info">Luckno</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Smart Travel Planner | All Rights Reserved</p>
+    <p>
+      <a href="#">Facebook</a> | 
+      <a href="#">Instagram</a> | 
+      <a href="#">LinkedIn</a>
+    </p>
+  </footer>
+
+</body>
+</html>

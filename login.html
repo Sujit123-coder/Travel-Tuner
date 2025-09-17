@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log in to ixigo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #375276 0%, #2c6778 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .login-container {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+            overflow: hidden;
+        }
+        
+        .login-header {
+            background-color: #f8f9fa;
+            padding: 25px 20px;
+            text-align: center;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        .login-header h1 {
+            color: #1a73e8;
+            font-size: 28px;
+            font-weight: 700;
+        }
+        
+        .login-header p {
+            color: #6c757d;
+            margin-top: 5px;
+            font-size: 14px;
+        }
+        
+        .login-form {
+            padding: 25px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #495057;
+            font-weight: 500;
+        }
+        
+        .phone-input {
+            display: flex;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        
+        .country-code {
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            background-color: #f1f3f4;
+            color: #495057;
+            font-weight: 500;
+            border-right: 1px solid #ced4da;
+        }
+        
+        .country-code i {
+            margin-left: 8px;
+            color: #6c757d;
+            font-size: 12px;
+        }
+        
+        .phone-input input {
+            flex: 1;
+            border: none;
+            padding: 15px;
+            font-size: 16px;
+            outline: none;
+        }
+        
+        .continue-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .continue-btn:hover {
+            background-color: #4ca8b3;
+        }
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 25px 0;
+            color: #6c757d;
+        }
+        
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background-color: #eaeaea;
+        }
+        
+        .divider span {
+            padding: 0 15px;
+            font-size: 14px;
+        }
+        
+        .social-login {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            border: 1px solid #eaeaea;
+            border-radius: 6px;
+            background: white;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .social-btn i {
+            margin-right: 10px;
+            font-size: 18px;
+        }
+        
+        .google-btn {
+            color: #db4437;
+        }
+        
+        .google-btn:hover {
+            background-color: #fce8e6;
+        }
+        
+        .facebook-btn {
+            color: #4267B2;
+        }
+        
+        .facebook-btn:hover {
+            background-color: #e7f0ff;
+        }
+        
+        .terms {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 12px;
+            color: #6c757d;
+            line-height: 1.5;
+        }
+        
+        .terms a {
+            color: #1a73e8;
+            text-decoration: none;
+        }
+        
+        @media (max-width: 480px) {
+            .login-container {
+                max-width: 100%;
+            }
+            
+            .login-form {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <h1>Travel Tuner</h1>
+            <p>Log in or sign up to continue</p>
+        </div>
+        
+        <div class="login-form">
+            <div class="input-group">
+                <label for="phone">Enter Mobile Number</label>
+                <div class="phone-input">
+                    <div class="country-code">
+                        +91 <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <input type="tel" id="phone" placeholder="Enter Mobile Number" maxlength="10">
+                </div>
+            </div>
+            
+            <button class="continue-btn">Continue</button>
+            
+            <div class="divider">
+                <span>OR</span>
+            </div>
+            
+            <div class="social-login">
+                <button class="social-btn google-btn">
+                    <i class="fab fa-google"></i> Log in with Google
+                </button>
+                <button class="social-btn facebook-btn">
+                    <i class="fab fa-facebook-f"></i> Log in with Facebook
+                </button>
+            </div>
+            
+            <div class="terms">
+                By proceeding, you agree to our <a href="#">T&C</a> and <a href="#">Privacy policy</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const phoneInput = document.getElementById('phone');
+            
+            // Format phone number input
+            phoneInput.addEventListener('input', function() {
+                // Remove non-numeric characters
+                this.value = this.value.replace(/\D/g, '');
+                
+                // Limit to 10 digits
+                if (this.value.length > 10) {
+                    this.value = this.value.slice(0, 10);
+                }
+            });
+            
+            // Handle continue button click
+            document.querySelector('.continue-btn').addEventListener('click', function() {
+                const phoneNumber = phoneInput.value;
+                
+                if (phoneNumber.length === 10) {
+                    alert('OTP will be sent to: +91 ' + phoneNumber);
+                    // In a real application, you would send the OTP to this number
+                } else {
+                    alert('Please enter a valid 10-digit mobile number');
+                }
+            });
+            
+            // Handle social login buttons
+            document.querySelector('.google-btn').addEventListener('click', function() {
+                alert('Google login selected');
+            });
+            
+            document.querySelector('.facebook-btn').addEventListener('click', function() {
+                alert('Facebook login selected');
+            });
+        });
+    </script>
+</body>
+</html>
